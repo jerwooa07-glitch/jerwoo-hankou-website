@@ -14,7 +14,7 @@
 .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:white;font-size:18px}
 .hero{position:relative;overflow:hidden;border-radius:22px;padding:30px 24px 26px;background:linear-gradient(135deg,#EAF2FF 0%,#fff 72%);border:1px solid #D8E6FF}
 .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--blue-dark);font-weight:800}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.2;margin:10px 0;color:#173C76;letter-spacing:.02em}
+h1{overflow-wrap:anywhere;font-size:clamp(26px,7vw,46px);line-height:1.2;margin:10px 0;color:#173C76;letter-spacing:.02em}
 .lead{font-size:16px;color:#45556F;margin:0;max-width:470px}
 .offer[hidden]{display:none!important}.offer{display:flex;align-items:center;gap:12px;margin:22px 0 8px;flex-wrap:wrap}
 .discount{font-size:clamp(48px,12vw,68px);font-weight:900;color:var(--blue);line-height:1;letter-spacing:-.04em}
@@ -167,7 +167,9 @@ function status(){
  const upcoming=promo.status==='upcoming', running=promo.status==='active'&&active();
  const advertised=promo.advertisedDiscount;
  const label=advertised<1?formatFold(advertised):active()?fold():'';
- heading.textContent=upcoming?(promo.name+'｜'+(label?label+'優惠即將開始':'優惠即將開始')):running?promo.name+'｜'+fold():'讓窗邊，重新清爽起來。';
+ heading.replaceChildren();
+ const titleLines=upcoming?[promo.name,'優惠即將開始']:running?[promo.name]:['讓窗邊，','重新清爽起來。'];
+ titleLines.forEach((line,i)=>{if(i)heading.append(document.createElement('br'));heading.append(document.createTextNode(line));});
  lead.textContent=running?'把乾淨，變成日常。':'窗簾清潔不必憑感覺估價，先用線上試算器了解費用，再安排送洗。';
  offer.hidden=!(active()||upcoming&&label);
  if(!offer.hidden){document.querySelector('.discount').textContent=active()?fold():label;document.querySelector('.date').textContent=dates();const span=document.createElement('span');span.textContent=upcoming?'活動預告':promo.name;document.querySelector('.date').append(span);}
